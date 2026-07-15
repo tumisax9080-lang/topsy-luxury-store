@@ -1,0 +1,20 @@
+[
+  {
+    "id": "flame-wordmark-shorts",
+    "name": "Flame Wordmark Shorts",
+    "price": 58.00,
+    "image": "images/product-shorts.png",
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "STYLE NO. TL-004",
+    "description": "Heavyweight fleece shorts with the flame wordmark and side racing stripes. Elastic waist, drawstring, star hardware detail."
+  },
+  {
+    "id": "camo-lined-set",
+    "name": "Camo-Lined Zip Set",
+    "price": 148.00,
+    "image": "images/product-hoodie-set.png",
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "STYLE NO. TL-012",
+    "description": "Washed hoodie and short set with grayscale camo lining, gothic block lettering, and stud trim. Full-zip hoodie, relaxed short."
+  }
+]
