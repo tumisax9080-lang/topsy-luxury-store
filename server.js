@@ -66,21 +66,23 @@ app.post('/api/admin/login', (req, res) => {
 });
 
 // ---------- Admin: add product ----------
-app.post('/api/admin/products', requireAdmin, upload.single('image'), (req, res) => {
+app.post('/api/admin/products', requireAdmin, upload.array('images', 5), (req, res) => {
   try {
     const { name, price, sizes, tag, description } = req.body;
     if (!name || !price) return res.status(400).json({ error: 'Name and price are required' });
+    if (!req.files || !req.files.length) return res.status(400).json({ error: 'At least one photo is required' });
 
     const id = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const imageUrl = req.file
-      ? `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`
-      : '';
+    const imageUrls = req.files.map(
+      (file) => `${req.protocol}://${req.get('host')}/uploads/${file.filename}`
+    );
 
     const newProduct = {
       id,
       name,
       price: parseFloat(price),
-      image: imageUrl,
+      images: imageUrls,
+      image: imageUrls[0], // kept for backward compatibility with older frontend code
       sizes: sizes ? sizes.split(',').map((s) => s.trim()).filter(Boolean) : [],
       tag: tag || '',
       description: description || '',
